@@ -1,15 +1,21 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://restcountries.com/v3.1",
+  baseURL: "https://countriesnow.space/api/v0.1",
 });
+
+// Get all countries with flags
 export const getCountryData = () => {
-  return api.get("/all?fields=name,population,region,capital,flags");
-};
-export const getCountryIndData = (name) => {
-  return api.get(
-    `/name/${name}?fullText=true&fields=name,population,region,subregion,capital,tld,currencies,languages,borders,flags`
-  );
+  return api.get("/countries/flag/images");
 };
 
-// export default CallingApi
+// Get single country (frontend filter karega)
+export const getCountryIndData = async (name) => {
+  const res = await api.get("/countries/flag/images");
+
+  const country = res.data.data.find(
+    (c) => c.name.toLowerCase() === name.toLowerCase()
+  );
+
+  return { data: country };
+};
